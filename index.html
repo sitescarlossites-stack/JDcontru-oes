@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JD Construções — Materiais de Construção em Penedo, AL</title>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F9F9F7;
+      --fg: #111111;
+      --muted: #E5E5E0;
+      --accent: #E07820;
+      --accent2: #2A6B1A;
+      --border: #111111;
+      --n100: #F5F5F5;
+      --n200: #E5E5E5;
+      --n400: #A3A3A3;
+      --n500: #737373;
+      --n600: #525252;
+      --n700: #404040;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Inter', 'Helvetica Neue', sans-serif;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' viewBox='0 0 4 4'%3E%3Cpath fill='%23111111' fill-opacity='0.04' d='M1 3h1v1H1V3zm2-2h1v1H3V1z'%3E%3C/path%3E%3C/svg%3E");
+    }
+
+    .font-serif { font-family: 'Playfair Display', serif; }
+    .font-body  { font-family: 'Lora', Georgia, serif; }
+    .font-sans  { font-family: 'Inter', 'Helvetica Neue', sans-serif; }
+    .font-mono  { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: inherit; }
+    [id] { scroll-margin-top: 80px; }
+
+    /* ── Newsprint texture ── */
+    .newsprint::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(0deg, transparent 98%, rgba(0,0,0,0.025) 100%),
+        linear-gradient(90deg, transparent 98%, rgba(0,0,0,0.025) 100%);
+      background-size: 3px 3px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Marquee ── */
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .marquee-track { display: flex; animation: marquee 32s linear infinite; white-space: nowrap; will-change: transform; }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    /* ── Scroll reveal ── */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ── Hero logo pulse ── */
+    @keyframes float { 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-12px)} }
+    .logo-float { animation: float 4s ease-in-out infinite; }
+
+    /* ── Hard shadow ── */
+    .hard-hover { transition: box-shadow .15s ease-out, transform .15s ease-out; }
+    .hard-hover:hover { box-shadow: 6px 6px 0px 0px #111; transform: translate(-3px,-3px); }
+
+    /* ── Inverted ── */
+    .inv { background: var(--fg); color: var(--bg); }
+    .inv-accent { background: var(--accent); color: #fff; }
+
+    /* ── Drop cap ── */
+    .dropcap::first-letter {
+      float: left;
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      line-height: 0.82;
+      padding-right: 10px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    /* ── Nav ── */
+    .site-nav { position: sticky; top: 0; z-index: 40; background: var(--bg); border-bottom: 2px solid var(--fg); }
+
+    /* ── Pulse badge ── */
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+    .badge-pulse { animation: pulse 2s ease-in-out infinite; }
+
+    /* ── Section divider ── */
+    .ornament { text-align: center; font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--n400); letter-spacing: .8em; padding: 3rem 0; }
+
+    /* ── Category card hover image ── */
+    @keyframes scanline { 0%{background-position:0 0} 100%{background-position:0 100px} }
+
+    /* ── CTA glow ── */
+    @keyframes borderPulse { 0%,100%{box-shadow:0 0 0 0 rgba(224,120,32,0)} 50%{box-shadow:0 0 0 6px rgba(224,120,32,0.25)} }
+    .cta-pulse:hover { animation: borderPulse 1.5s ease-in-out infinite; }
+
+    /* ── Stat counter ── */
+    @keyframes countUp { from { opacity:0; transform:scale(0.8); } to { opacity:1; transform:scale(1); } }
+    .stat-animate { animation: countUp 0.6s cubic-bezier(0.34,1.56,0.64,1) both; }
+
+    @media (max-width: 767px) {
+      .hide-md { display: none !important; }
+      .col-border-r-hide { border-right: none !important; }
+      .col-border-b-show { border-bottom: 1px solid var(--fg) !important; }
+      .stack-mobile { grid-template-columns: 1fr !important; }
+      .stack-mobile-2 { grid-template-columns: 1fr 1fr !important; }
+    }
+  </style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+/* ── Intersection observer hook ── */
+function useReveal() {
+  useEffect(() => {
+    const els = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(el => obs.observe(el));
+    return () => obs.disconnect();
+  }, []);
+}
+
+/* ─── DATA ─────────────────────────────────────── */
+const CATEGORIAS = [
+  { titulo: "Cimento & Argamassa",    desc: "Cimentos CP-II e CP-IV, argamassas colantes, graute e concreto para toda base da sua construção.",    icon: "⬛", cor: "#525252" },
+  { titulo: "Tijolos & Blocos",       desc: "Tijolos cerâmicos 6 furos, blocos de concreto estrutural e elementos de vedação para alvenaria.",       icon: "🟧", cor: "#E07820" },
+  { titulo: "Tintas & Revestimentos", desc: "Tintas látex, acrílica, esmalte sintético, impermeabilizantes e texturas para internos e externos.",    icon: "🟩", cor: "#2A6B1A" },
+  { titulo: "Hidráulica",             desc: "Tubos PVC, conexões, registros, torneiras, sifões, caixas d'água e tudo para encanamentos.",             icon: "🔵", cor: "#1A5C8C" },
+  { titulo: "Ferragens & Elétrica",   desc: "Pregos, parafusos, dobradiças, fechaduras, fios, tomadas e disjuntores para toda a instalação.",        icon: "⚙️", cor: "#737373" },
+  { titulo: "Ferramentas & EPI",      desc: "Colher de pedreiro, nível, furadeiras, capacetes, luvas e equipamentos de proteção individual.",        icon: "🛠️", cor: "#8C3A1A" },
+  { titulo: "Pisos & Cerâmica",       desc: "Revestimentos cerâmicos, porcelanatos, rejuntes e adesivos para ambientes internos e externos.",        icon: "⬜", cor: "#404040" },
+  { titulo: "Cobertura & Estrutura",  desc: "Telhas cerâmicas, metálicas, madeiras, perfis metálicos e estruturas para telhados.",                  icon: "🔺", cor: "#6B3A1A" },
+];
+
+const DIFERENCIAIS = [
+  { num: "01", titulo: "Localização Estratégica",    desc: "Situados na Rodovia Mário Freire Leahy, 2263 — no trevo de Bom Jesus — com fácil acesso vindo de toda a região de Penedo, Piaçabuçu e municípios vizinhos." },
+  { num: "02", titulo: "Atendimento Personalizado",  desc: "Nossa equipe é treinada para orientar você na escolha dos materiais certos para cada etapa da obra, evitando desperdício e garantindo qualidade no resultado final." },
+  { num: "03", titulo: "Variedade Completa",          desc: "Do alicerce até o acabamento. Mais de 8 departamentos com centenas de itens para você não precisar buscar em outro lugar. Uma parada, tudo resolvido." },
+  { num: "04", titulo: "Preços Competitivos",        desc: "Trabalhamos com fornecedores confiáveis para entregar os melhores materiais pelo melhor custo-benefício, tanto para pequenas reformas quanto para grandes obras." },
+  { num: "05", titulo: "Acompanhe no Instagram",     desc: "Promoções semanais, chegada de novos produtos e dicas de construção e reforma todo dia. Siga @jdconstrucoes e fique por dentro de tudo!" },
+  { num: "06", titulo: "Região de Penedo Serve",     desc: "Atendemos toda a região: Penedo, Igreja Nova, Piaçabuçu, Porto Real do Colégio, Belo Monte e arredores. Consulte condições especiais para compras em volume." },
+];
+
+const STATS = [
+  { num: "8+",    label: "Departamentos" },
+  { num: "Seg–Sáb", label: "Atendimento" },
+  { num: "100%", label: "Compromisso" },
+  { num: "AL",   label: "Penedo — Nossa Cidade" },
+];
+
+const HORARIOS = [
+  { dia: "Segunda-Feira",  hora: "07h30 – 18h00", aberto: true  },
+  { dia: "Terça-Feira",    hora: "07h30 – 18h00", aberto: true  },
+  { dia: "Quarta-Feira",   hora: "07h30 – 18h00", aberto: true  },
+  { dia: "Quinta-Feira",   hora: "07h30 – 18h00", aberto: true  },
+  { dia: "Sexta-Feira",    hora: "07h30 – 18h00", aberto: true  },
+  { dia: "Sábado",         hora: "07h30 – 13h00", aberto: true  },
+  { dia: "Domingo",        hora: "Fechado",        aberto: false },
+];
+
+/* ── NAV ── */
+function NavBar({ menuOpen, setMenuOpen }) {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const fn = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', fn);
+    return () => window.removeEventListener('scroll', fn);
+  }, []);
+
+  const links = ["Início","Produtos","Vendedores","Sobre","Horários","Contato"];
+
+  return (
+    <nav className="site-nav" style={{ boxShadow: scrolled ? "0 2px 0 #111" : "none" }}>
+      <div style={{ background:"#111", borderBottom:"1px solid #333" }}>
+        <div style={{ maxWidth:1280, margin:"0 auto", padding:"5px 20px", display:"flex", justifyContent:"space-between", alignItems:"center" }}>
+          <span className="font-mono" style={{ fontSize:11, letterSpacing:".14em", textTransform:"uppercase", color:"#737373" }}>
+            Vol. 1 · Penedo, AL · Bairro Vitória
+          </span>
+          <div style={{ display:"flex", gap:20, alignItems:"center" }}>
+            <a href="tel:+558235513708" className="font-mono" style={{ fontSize:11, letterSpacing:".08em", color:"#F9F9F7" }}>(82) 3551-3708</a>
+            <a href="https://instagram.com/jdconstrucoes" target="_blank" rel="noopener noreferrer"
+               className="font-mono" style={{ fontSize:11, letterSpacing:".1em", color:"var(--accent)", textTransform:"uppercase", fontWeight:700 }}>
+              @jdconstrucoes ↗
+            </a>
+          </div>
+        </div>
+      </div>
+      <div style={{ maxWidth:1280, margin:"0 auto", padding:"0 20px", display:"flex", alignItems:"center", justifyContent:"space-between", height:64 }}>
+        <a href="#inicio" style={{ display:"flex", alignItems:"center", gap:12 }}>
+          <img src="logo_jd.png" alt="JD Construções" style={{ height:48, width:48, objectFit:"contain" }} />
+          <div>
+            <div className="font-serif" style={{ fontSize:20, fontWeight:700, lineHeight:1 }}>JD Construções</div>
+            <div className="font-mono" style={{ fontSize:10, letterSpacing:".18em", textTransform:"uppercase", color:"var(--n500)" }}>Materiais de Construção · Penedo</div>
+          </div>
+        </a>
+
+        <div style={{ display:"flex", gap:0, alignItems:"center" }} className="hide-md" id="desktop-nav">
+          {links.map(l => (
+            <a key={l} href={`#${l.toLowerCase().replace("í","i").replace("á","a").replace("ó","o").replace("ô","o")}`}
+               className="font-sans"
+               style={{ padding:"0 18px", height:64, display:"flex", alignItems:"center", fontSize:11, letterSpacing:".15em", textTransform:"uppercase", fontWeight:600, borderLeft:"1px solid var(--muted)", transition:"color .2s" }}
+               onMouseEnter={e=>e.currentTarget.style.color="var(--accent)"}
+               onMouseLeave={e=>e.currentTarget.style.color="inherit"}>
+              {l}
+            </a>
+          ))}
+          <a href="tel:+558235513708"
+             style={{ marginLeft:12, padding:"0 20px", height:44, display:"flex", alignItems:"center", fontSize:11, letterSpacing:".15em", textTransform:"uppercase", fontWeight:700, background:"var(--fg)", color:"var(--bg)", border:"1px solid var(--fg)", transition:"all .2s" }}
+             onMouseEnter={e=>{e.currentTarget.style.background="var(--accent)";e.currentTarget.style.borderColor="var(--accent)";}}
+             onMouseLeave={e=>{e.currentTarget.style.background="var(--fg)";e.currentTarget.style.borderColor="var(--fg)";}}>
+            📞 Ligar
+          </a>
+        </div>
+
+        <button onClick={()=>setMenuOpen(!menuOpen)} id="hamburger-btn"
+                style={{ width:44, height:44, background:"none", border:"1px solid var(--fg)", alignItems:"center", justifyContent:"center", fontSize:20, display:"none" }}
+                aria-label="Menu">
+          {menuOpen ? "✕" : "☰"}
+        </button>
+      </div>
+
+      {menuOpen && (
+        <div style={{ borderTop:"1px solid var(--fg)", background:"var(--bg)" }}>
+          {links.map(l => (
+            <a key={l} href={`#${l.toLowerCase().replace("í","i").replace("á","a").replace("ó","o").replace("ô","o")}`}
+               onClick={()=>setMenuOpen(false)}
+               style={{ display:"block", padding:"14px 20px", borderBottom:"1px solid var(--muted)", fontSize:13, letterSpacing:".12em", textTransform:"uppercase", fontWeight:600 }}>
+              {l}
+            </a>
+          ))}
+          <a href="tel:+558235513708"
+             style={{ display:"block", padding:"14px 20px", background:"var(--fg)", color:"var(--bg)", fontSize:13, letterSpacing:".12em", textTransform:"uppercase", fontWeight:700 }}>
+            📞 (82) 3551-3708
+          </a>
+        </div>
+      )}
+      <style>{`
+        @media(max-width:767px){
+          #desktop-nav{display:none!important;}
+          #hamburger-btn{display:flex!important;}
+        }
+      `}</style>
+    </nav>
+  );
+}
+
+/* ── MARQUEE ── */
+function Marquee() {
+  const items = ["Cimento · Tijolos · Argamassa","Tintas & Revestimentos","Material Hidráulico","Ferragens & Elétrica","Pisos & Cerâmica","Cobertura & Estrutura","Rodovia Mário Freire Leahy, 2263 — Bairro Vitória, Penedo — AL","(82) 3551-3708","Seg–Sex 07h30–18h00","Sáb 07h30–13h00"];
+  const dbl = [...items,...items,...items];
+  return (
+    <div style={{ background:"var(--fg)", color:"var(--bg)", borderBottom:"2px solid var(--fg)", overflow:"hidden", padding:"10px 0" }}>
+      <div className="marquee-track">
+        {dbl.map((item,i)=>(
+          <span key={i} className="font-mono" style={{ fontSize:12, letterSpacing:".1em", textTransform:"uppercase", padding:"0 28px" }}>
+            <span style={{ color: i%4===0?"var(--accent)":"var(--n400)" }}>◆ </span>{item}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ── HERO ── */
+function Hero() {
+  const [loaded, setLoaded] = useState(false);
+  useEffect(()=>{ setTimeout(()=>setLoaded(true),100); },[]);
+
+  return (
+    <section id="inicio" style={{ position:"relative", borderBottom:"2px solid var(--fg)", overflow:"hidden", background:"var(--bg)" }}>
+      {/* Newsprint bg */}
+      <div style={{ position:"absolute", inset:0, backgroundImage:"linear-gradient(0deg,transparent 98%,rgba(0,0,0,.03) 100%),linear-gradient(90deg,transparent 98%,rgba(0,0,0,.03) 100%)", backgroundSize:"3px 3px", pointerEvents:"none", zIndex:0 }} />
+
+      <div style={{ maxWidth:1280, margin:"0 auto", padding:"0 20px", position:"relative", zIndex:1 }}>
+        {/* Edition bar */}
+        <div style={{ borderBottom:"1px solid var(--fg)", padding:"14px 0", display:"flex", justifyContent:"space-between", alignItems:"center", flexWrap:"wrap", gap:8 }}>
+          <span className="font-mono" style={{ fontSize:11, textTransform:"uppercase", letterSpacing:".2em" }}>Edição Especial · Vol 1.0 · Penedo, Alagoas</span>
+          <span className="font-mono" style={{ fontSize:11, textTransform:"uppercase", letterSpacing:".15em", color:"var(--n500)" }}>28 de Abril de 2026</span>
+        </div>
+
+        {/* Hero grid — 2 cols */}
+        <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:0, minHeight:"85vh", alignItems:"center" }} className="stack-mobile">
+
+          {/* Left: text */}
+          <div style={{ padding:"60px 40px 60px 0", borderRight:"1px solid var(--fg)" }} className="col-border-r-hide col-border-b-show">
+            <div style={{ display:"flex", gap:10, alignItems:"center", marginBottom:20,
+              opacity: loaded?1:0, transform: loaded?"translateY(0)":"translateY(20px)", transition:"all .8s .1s" }}>
+              <span style={{ background:"var(--accent)", color:"#fff", fontSize:11, fontWeight:700, letterSpacing:".2em", textTransform:"uppercase", padding:"5px 12px", fontFamily:"'Inter',sans-serif" }}>
+                ◆ ÚLTIMA HORA
+              </span>
+              <span className="font-mono" style={{ fontSize:11, color:"var(--n500)", textTransform:"uppercase", letterSpacing:".15em" }}>Materiais de Construção</span>
+            </div>
+
+            <h1 className="font-serif"
+                style={{ fontSize:"clamp(3.5rem,8vw,7rem)", fontWeight:900, lineHeight:.9, letterSpacing:"-.03em", marginBottom:28,
+                  opacity:loaded?1:0, transform:loaded?"translateY(0)":"translateY(30px)", transition:"all 1s .2s" }}>
+              Tudo que<br/>
+              <span style={{ fontStyle:"italic", color:"var(--accent)" }}>sua obra</span><br/>
+              precisa,<br/>
+              aqui em<br/>Penedo.
+            </h1>
+
+            <div style={{ width:60, height:4, background:"var(--fg)", marginBottom:28,
+              opacity:loaded?1:0, transition:"opacity 1s .5s, width 1s .5s",
+              width: loaded?60:0 }} />
+
+            <p className="font-body" style={{ fontSize:16, lineHeight:1.8, color:"var(--n600)", marginBottom:32, maxWidth:440,
+              opacity:loaded?1:0, transition:"all 1s .4s" }}>
+              A JD Construções é referência em materiais de construção na parte alta de Penedo. Do alicerce ao acabamento, encontre tudo em um só lugar — com atendimento especializado e preços competitivos.
+            </p>
+
+            <div style={{ display:"flex", gap:12, flexWrap:"wrap",
+              opacity:loaded?1:0, transition:"all 1s .6s" }}>
+              <a href="tel:+558235513708" className="cta-pulse"
+                 style={{ padding:"14px 28px", background:"var(--fg)", color:"var(--bg)", fontSize:12, fontWeight:700, letterSpacing:".15em", textTransform:"uppercase", border:"2px solid var(--fg)", transition:"all .2s", display:"inline-flex", alignItems:"center", gap:8 }}
+                 onMouseEnter={e=>{e.currentTarget.style.background="var(--accent)";e.currentTarget.style.borderColor="var(--accent)";}}
+                 onMouseLeave={e=>{e.currentTarget.style.background="var(--fg)";e.currentTarget.style.borderColor="var(--fg)";}}>
+                📞 Ligar Agora
+              </a>
+              <a href="#produtos"
+                 style={{ padding:"14px 28px", background:"transparent", color:"var(--fg)", fontSize:12, fontWeight:700, letterSpacing:".15em", textTransform:"uppercase", border:"2px solid var(--fg)", transition:"all .2s" }}
+                 onMouseEnter={e=>{e.currentTarget.style.background="var(--fg)";e.currentTarget.style.color="var(--bg)";}}
+                 onMouseLeave={e=>{e.currentTarget.style.background="transparent";e.currentTarget.style.color="var(--fg)";}}>
+                Ver Produtos ↓
+              </a>
+            </div>
+
+            {/* Address pill */}
+            <div style={{ marginTop:40, padding:"16px 20px", border:"1px solid var(--muted)", display:"inline-block",
+              opacity:loaded?1:0, transition:"all 1s .7s" }}>
+              <div className="font-mono" style={{ fontSize:10, textTransform:"uppercase", letterSpacing:".2em", color:"var(--n500)", marginBottom:4 }}>Endereço</div>
+              <div className="font-body" style={{ fontSize:14, lineHeight:1.6 }}>
+                Rodovia Mário Freire Leahy, 2263 · Bairro Vitória<br/>
+                <span style={{ color:"var(--n500)" }}>Penedo — AL · Próximo ao Trevo de Bom Jesus</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: logo */}
+          <div style={{ display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", padding:"60px 0 60px 40px",
+            opacity:loaded?1:0, transition:"all 1.2s .3s" }}>
+            <img src="logo_jd.png" alt="JD Construções" className="logo-float"
+                 style={{ width:"min(400px, 90%)", objectFit:"contain", filter:"drop-shadow(0 20px 40px rgba(0,0,0,.12))" }} />
+            <div style={{ marginTop:32, textAlign:"center" }}>
+              <div className="font-mono" style={{ fontSize:11, textTransform:"uppercase", letterSpacing:".25em", color:"var(--n500)", marginBottom:6 }}>Fig. 1.1 — Marca Oficial</div>
+              <div className="font-serif" style={{ fontSize:26, fontWeight:700 }}>JD Construções</div>
+              <div className="font-mono" style={{ fontSize:12, color:"var(--n500)", letterSpacing:".12em" }}>Penedo, Alagoas · Bairro Vitória</div>
+            </div>
+
+            {/* Open indicator */}
+            <div style={{ marginTop:28, padding:"10px 20px", border:"1px solid var(--accent2)", display:"flex", alignItems:"center", gap:10 }}>
+              <span className="badge-pulse" style={{ width:10, height:10, borderRadius:"50%", background:"var(--accent2)", display:"inline-block" }}></span>
+              <span className="font-mono" style={{ fontSize:11, textTransform:"uppercase", letterSpacing:".15em", color:"var(--accent2)", fontWeight:700 }}>Aberto · Seg–Sex 07h30–18h00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── STATS ── */
+function Stats() {
+  return (
+    <section style={{ borderBottom:"2px solid var(--fg)", background:"var(--fg)", color:"var(--bg)" }}>
+      <div style={{ maxWidth:1280, margin:"0 auto", padding:"0 20px" }}>
+        <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:0 }} className="stack-mobile-2">
+          {STATS.map((s,i)=>(
+            <div key={i} className="reveal"
+                 style={{ padding:"48px 24px", borderRight: i<3?"1px solid rgba(249,249,247,.15)":"none", textAlign:"center",
+                   transitionDelay: `${i*0.1}s` }} >
+              <div className="font-serif" style={{ fontSize:"clamp(2.5rem,5vw,4rem)", fontWeight:900, color:"var(--accent)", lineHeight:1, marginBottom:8 }}>{s.num}</div>
+              <div className="font-mono" style={{ fontSize:11, textTransform:"uppercase", letterSpacing:".2em", color:"#A3A3A3" }}>{s.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── PRODUTOS ── */
+function Produtos() {
+  const [hover, setHover] = useState(null);
+  return (
+    <section id="produtos" style={{ borderBottom:"2px solid var(--fg)" }}>
+      <div style={{ maxWidth:1280, margin:"0 auto", padding:"0 20px" }}>
+        <div style={{ padding:"48px 0 32px", borderBottom:"1px solid var(--fg)", display:"flex", justifyContent:"space-between", alignItems:"flex-end", flexWrap:"wrap", gap:12 }}>
+          <div className="reveal-left">
+            <div className="font-mono" style={{ fontSize:11, textTransform:"uppercase", letterSpacing:".25em", color:"var(--n500)", marginBottom:8 }}>§ Seção de Produtos</div>
+            <h2 className="font-serif" style={{ fontSize:"clamp(2rem,5vw,3.5rem)", fontWeight:900, lineHeight:1 }}>Nossos<br/>Departamentos</h2>
+          </div>
+          <div className="reveal-right" style={{ textAlign:"right" }}>
+            <div className="font-mono" style={{ fontSize:11, textTransform:"uppercase", letterSpacing:".15em", color:"var(--n500)" }}>8 Departamentos</div>
+            <div className="font-body" style={{ fontSize:14, color:"var(--n600)", marginTop:4 }}>Do alicerce ao acabamento</div>
+          </div>
+        </div>
+
+        <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", borderTop:"1px solid var(--fg)" }} className="stack-mobile-2">
+          {CATEGORIAS.map((cat,i)=>{
+            const isHov = hover===i;
+            return (
+              <div key={i} className="reveal hard-hover"
+                   style={{ transitionDelay:`${(i%4)*0.08}s`,
+                     borderRight:(i+1)%4!==0?"1px solid var(--fg)":"none",
+                     borderBottom:"1px solid var(--fg)",
+                     padding:"32px 24px",
+                     background:isHov?"var(--n100)":"transparent",
+                     transition:"background .2s",
+                     cursor:"default" }}
+                   onMouseEnter={()=>setHover(i)}
+                   onMouseLeave={()=>setHover(null)}>
+                <div style={{ fontSize:32, marginBottom:16 }}>{cat.icon}</div>
+                <h3 className="font-serif" style={{ fontSize:18, fontWeight:700, marginBottom:10, lineHeight:1.2 }}>{cat.titulo}</h3>
+                <p className="font-body" style={{ fontSize:13, lineHeight:1.75, color:"var(--n600)", textAlign:"justify" }}>{cat.desc}</p>
+                <div style={{ marginTop:20, width: isHov?40:20, height:3, background:isHov?"var(--accent)":"var(--fg)", transition:"all .3s" }}></div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* CTA strip */}
+        <div className="reveal" style={{ padding:"32px 0", borderTop:"1px solid var(--fg)", display:"flex", alignItems:"center", justifyContent:"space-between", flexWrap:"wrap", gap:16 }}>
+          <div>
+            <div className="font-serif" style={{ fontSize:22, fontWeight:700 }}>Não encontrou o que procura?</div>
+            <div className="font-body" style={{ fontSize:14, color:"var(--n600)", marginTop:4 }}>Entre em contato — atendemos sob demanda e buscamos o material para você.</div>
+          </div>
+          <a href="tel:+558235513708"
+             style={{ padding:"14px 28px", background:"var(--fg)", color:"var(--bg)", fontSize:12, fontWeight:700, letterSpacing:".15em", textTransform:"uppercase", border:"2px solid var(--fg)", transition:"all .2s", whiteSpace:"nowrap" }}
+             onMouseEnter={e=>{e.currentTarget.style.background="var(--accent)";e.currentTarget.style.borderColor="var(--accent)";}}
+             onMouseLeave={e=>{e.currentTarget.style.background="var(--fg)";e.currentTarget.style.borderColor="var(--fg)";}}>
+            Consultar ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── SOBRE / DIFERENCIAIS ── */
+function Sobre() {
+  return (
+    <section id="sobre" style={{ borderBottom:"2px solid var(--fg)", background:"var(--fg)", color:"var(--bg)", position:"relative", overflow:"hidden" }}>
+      {/* Texture */}
+      <div style={{ position:"absolute", inset:0, backgroundImage:"linear-gradient(0deg,transparent 98%,rgba(255,255,255,.03) 100%),linear-gradient(90deg,transparent 98%,rgba(255,255,255,.03) 100%)", backgroundSize:"3px 3px", pointerEvents:"none" }} />
+
+      <div style={{ maxWidth:1280, margin:"0 auto", padding:"0 20px", position:"relative", zIndex:1 }}>
+        {/* Header */}
+        <div style={{ padding:"64px 0 48px", borderBottom:"1px solid rgba(249,249,247,.15)", display:"grid", gridTemplateColumns:"1fr 1fr", gap:40, alignItems:"end" }} className="stack-mobile">
+          <div className="reveal-left">
+            <div className="font-mono" style={{ fontSize:11, textTransform:"uppercase", letterSpacing:".25em", color:"#737373", marginBottom:10 }}>§ Sobre a Empresa</div>
+            <h2 className="font-serif" style={{ fontSize:"clamp(2.5rem,5vw,4rem)", fontWeight:900, lineHeight:.95, color:"var(--bg)" }}>
+              Por que escolher<br/><em style={{ color:"var(--accent)" }}>a JD?</em>
+            </h2>
+          </div>
+          <div className="reveal-right">
+            <p className="font-body dropcap" style={{ fontSize:16, lineHeight:1.85, color:"#C4C4C4", textAlign:"justify" }}>
+              Há anos servindo Penedo e a região, a JD Construções nasceu com um propósito claro: ser a loja de materiais de construção mais completa e confiável da parte alta da cidade. Situada estrategicamente na Rodovia Mário Freire Leahy — próxima ao trevo de Bom Jesus — somos fáceis de encontrar e difíceis de esquecer.
+            </p>
+          </div>
+        </div>
+
+        {/* Diferenciais grid */}
+        <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:0 }} className="stack-mobile">
+          {DIFERENCIAIS.map((d,i)=>(
+            <div key={i} className="reveal"
+                 style={{ transitionDelay:`${(i%3)*0.1}s`,
+                   padding:"40px 28px",
+                   borderRight:(i+1)%3!==0?"1px solid rgba(249,249,247,.12)":"none",
+                   borderBottom:"1px solid rgba(249,249,247,.12)" }}>
+              <div className="font-mono" style={{ fontSize:48, fontWeight:700, color:"var(--accent)", lineHeight:1, marginBottom:16 }}>{d.num}</div>
+              <h3 className="font-serif" style={{ fontSize:20, fontWeight:700, color:"var(--bg)", marginBottom:12, lineHeight:1.2 }}>{d.titulo}</h3>
+              <p className="font-body" style={{ fontSize:14, lineHeight:1.8, color:"#A3A3A3" }}>{d.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── HORÁRIOS ── */
+function Horarios() {
+  const hoje = new Date().getDay(); // 0=dom, 1=seg...
+  const diaMap = [6,0,1,2,3,4,5]; // horarios index
+  const diaAtual = diaMap[hoje];
+
+  return (
+    <section id="horarios" style={{ borderBottom:"2px solid var(--fg)" }}>
+      <div style={{ maxWidth:1280, margin:"0 auto", padding:"0 20px" }}>
+        <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:0 }} className="stack-mobile">
+
+          {/* Horários */}
+          <div style={{ padding:"64px 40px 64px 0", borderRight:"1px solid var(--fg)" }} className="col-border-r-hide col-border-b-show">
+            <div className="reveal-left">
+              <div className="font-mono" style={{ fontSize:11, textTransform:"uppercase", letterSpacing:".25em", color:"var(--n500)", marginBottom:10 }}>§ Funcionamento</div>
+              <h2 className="font-serif" style={{ fontSize:"clamp(2rem,4vw,3rem)", fontWeight:900, lineHeight:1, marginBottom:40 }}>Horário de<br/>Atendimento</h2>
+            </div>
+
+            {HORARIOS.map((h,i)=>{
+              const isToday = i===diaAtual;
+              return (
+                <div key={i} className="reveal"
+                     style={{ transitionDelay:`${i*0.06}s`,
+                       display:"flex", justifyContent:"space-between", alignItems:"center",
+                       padding:"16px 0", borderBottom:"1px solid var(--muted)",
+                       background:isToday?"rgba(224,120,32,.06)":"transparent",
+                       paddingLeft:isToday?12:0, paddingRight:isToday?12:0,
+                       marginLeft:isToday?-12:0, marginRight:isToday?-12:0,
+                       transition:"background .3s" }}>
+                  <div style={{ display:"flex", alignItems:"center", gap:12 }}>
+                    {isToday && <span style={{ width:6, height:6, borderRadius:"50%", background:"var(--accent)", display:"inline-block" }}></span>}
+                    <span className="font-body" style={{ fontSize:15, fontWeight: isToday?700:400 }}>{h.dia}</span>
+                    {isToday && <span style={{ background:"var(--accent)", color:"#fff", fontSize:9, padding:"2px 8px", fontWeight:700, letterSpacing:".1em", textTransform:"uppercase", fontFamily:"'Inter',sans-serif" }}>Hoje</span>}
+                  </div>
+                  <div style={{ display:"flex", alignItems:"center", gap:8 }}>
+                    <span style={{ width:8, height:8, borderRadius:"50%", background:h.aberto?"var(--accent2)":"var(--n400)", display:"inline-block" }}></span>
+                    <span className="font-mono" style={{ fontSize:14, color:h.aberto?"var(--fg)":"var(--n500)" }}>{h.hora}</span>
+                  </div>
+                </div>
+              );
+            })}
+
+            <div className="reveal" style={{ marginTop:32, padding:"20px", border:"2px solid var(--accent)", display:"flex", alignItems:"center", gap:16 }}>
+              <span className="badge-pulse" style={{ width:12, height:12, borderRadius:"50%", background:"var(--accent2)", flexShrink:0, display:"inline-block" }}></span>
+              <div>
+                <div className="font-mono" style={{ fontSize:10, textTransform:"uppercase", letterSpacing:".2em", color:"var(--n500)", marginBottom:2 }}>Consultas & Pedidos</div>
+                <div className="font-serif" style={{ fontSize:18, fontWeight:700 }}>(82) 3551-3708</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Contato e localização */}
+          <div style={{ padding:"64px 0 64px 40px" }}>
+            <div className="reveal-right">
+              <div className="font-mono" style={{ fontSize:11, textTransform:"uppercase", letterSpacing:".25em", color:"var(--n500)", marginBottom:10 }}>§ Onde Estamos</div>
+              <h2 className="font-serif" style={{ fontSize:"clamp(2rem,4vw,3rem)", fontWeight:900, lineHeight:1, marginBottom:40 }}>Localização<br/>& Contato</h2>
+            </div>
+
+            <div style={{ display:"flex", flexDirection:"column", gap:16 }}>
+              {/* Endereço */}
+              <div className="reveal" style={{ border:"1px solid var(--fg)", padding:"24px" }}>
+                <div className="font-mono" style={{ fontSize:10, textTransform:"uppercase", letterSpacing:".2em", color:"var(--n500)", marginBottom:8 }}>📍 Endereço</div>
+                <div className="font-body" style={{ fontSize:16, lineHeight:1.7, fontWeight:600 }}>Rodovia Mário Freire Leahy, 2263</div>
+                <div className="font-body" style={{ fontSize:14, lineHeight:1.7, color:"var(--n600)" }}>Bairro Vitória — Penedo, Alagoas</div>
+                <div className="font-body" style={{ fontSize:13, color:"var(--n500)", marginTop:4 }}>Próximo ao Trevo de Bom Jesus</div>
+                <a href="https://maps.google.com/?q=Rodovia+Mário+Freire+Leahy,+2263,+Penedo,+AL" target="_blank" rel="noopener noreferrer"
+                   style={{ display:"inline-block", marginTop:12, fontSize:11, fontFamily:"'Inter',sans-serif", fontWeight:700, letterSpacing:".15em", textTransform:"uppercase", color:"var(--accent)", textDecoration:"underline", textUnderlineOffset:4 }}>
+                  Ver no Google Maps ↗
+                </a>
+              </div>
+
+              {/* Telefone */}
+              <a href="tel:+558235513708" className="hard-hover"
+                 style={{ border:"1px solid var(--fg)", padding:"24px", display:"flex", flexDirection:"column", gap:4 }}>
+                <div className="font-mono" style={{ fontSize:10, textTransform:"uppercase", letterSpacing:".2em", color:"var(--n500)" }}>📞 Telefone</div>
+                <div className="font-serif" style={{ fontSize:28, fontWeight:700 }}>(82) 3551-3708</div>
+                <div className="font-body" style={{ fontSize:13, color:"var(--n500)" }}>Ligue para consultar estoque, preços ou tirar dúvidas</div>
+              </a>
+
+              {/* Instagram */}
+              <a href="https://instagram.com/jdconstrucoes" target="_blank" rel="noopener noreferrer" className="hard-hover"
+                 style={{ border:"1px solid var(--fg)", padding:"24px", display:"flex", flexDirection:"column", gap:4, transition:"all .2s" }}>
+                <div className="font-mono" style={{ fontSize:10, textTransform:"uppercase", letterSpacing:".2em", color:"var(--n500)" }}>📸 Instagram</div>
+                <div className="font-serif" style={{ fontSize:24, fontWeight:700, color:"var(--accent)" }}>@jdconstrucoes ↗</div>
+                <div className="font-body" style={{ fontSize:13, color:"var(--n500)" }}>Promoções, novidades e dicas de construção todo dia</div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── MAPA ── */
+function Mapa() {
+  return (
+    <section id="contato" style={{ borderBottom:"2px solid var(--fg)" }}>
+      <div style={{ maxWidth:1280, margin:"0 auto", padding:"0 20px" }}>
+        <div style={{ padding:"24px 0 16px", borderBottom:"1px solid var(--fg)", display:"flex", justifyContent:"space-between", alignItems:"center", flexWrap:"wrap", gap:8 }}>
+          <span className="font-mono" style={{ fontSize:11, textTransform:"uppercase", letterSpacing:".2em", color:"var(--n500)" }}>§ Mapa de Localização — Fig. 2.1</span>
+          <a href="https://maps.google.com/?q=Rodovia+Mário+Freire+Leahy,+2263,+Penedo,+AL" target="_blank" rel="noopener noreferrer"
+             className="font-sans" style={{ fontSize:11, fontWeight:700, letterSpacing:".15em", textTransform:"uppercase", color:"var(--accent)", textDecoration:"underline", textUnderlineOffset:4 }}>
+            Abrir no Google Maps ↗
+          </a>
+        </div>
+        <div className="reveal" style={{ height:420, overflow:"hidden" }}>
+          <iframe title="Mapa JD Construções"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3930.1200!2d-36.5900!3d-10.2800!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x70482f3a8df36b1%3A0xabcdef1234567890!2sJD%20Constru%C3%A7%C3%B5es!5e0!3m2!1spt-BR!2sbr!4v1680000000000!5m2!1spt-BR!2sbr"
+            width="100%" height="420" style={{ border:0, display:"block", filter:"grayscale(1) contrast(1.15) brightness(0.95)" }}
+            allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── EQUIPE ── */
+function Equipe() {
+  const vendedores = [
+    { nome: "Jefferson",    cargo: "Vendedor",  wpp: "5582996429959" },
+    { nome: "Rusivel",      cargo: "Vendedor",  wpp: "5582999997116" },
+    { nome: "Italo",        cargo: "Vendedor",  wpp: "5582992290674" },
+    { nome: "Everaldo",     cargo: "Vendedor",  wpp: "5582996544821" },
+    { nome: "Meilene",      cargo: "Vendedora", wpp: "5582999433967" },
+    { nome: "Adriano José", cargo: "Vendedor",  wpp: "5582987442250" },
+  ];
+
+  const iniciais = nome => nome.split(" ").map(p=>p[0]).join("").slice(0,2).toUpperCase();
+
+  const cores = ["#E07820","#2A6B1A","#1A5C8C","#6B3A1A","#8C1A3A","#3A1A8C"];
+
+  return (
+    <section id="vendedores" style={{ borderBottom:"2px solid var(--fg)" }}>
+      <div style={{ maxWidth:1280, margin:"0 auto", padding:"0 20px" }}>
+        {/* Header */}
+        <div style={{ padding:"56px 0 40px", borderBottom:"1px solid var(--fg)", display:"flex", justifyContent:"space-between", alignItems:"flex-end", flexWrap:"wrap", gap:16 }}>
+          <div className="reveal-left">
+            <div className="font-mono" style={{ fontSize:11, textTransform:"uppercase", letterSpacing:".25em", color:"var(--n500)", marginBottom:10 }}>§ Nossa Equipe</div>
+            <h2 className="font-serif" style={{ fontSize:"clamp(2rem,5vw,3.5rem)", fontWeight:900, lineHeight:1 }}>Equipe de<br/><em>Vendas</em></h2>
+          </div>
+          <div className="reveal-right" style={{ textAlign:"right" }}>
+            <div className="font-mono" style={{ fontSize:11, textTransform:"uppercase", letterSpacing:".15em", color:"var(--n500)" }}>6 Profissionais</div>
+            <div className="font-body" style={{ fontSize:14, color:"var(--n600)", marginTop:4 }}>Prontos para te atender</div>
+          </div>
+        </div>
+
+        {/* Grid de vendedores */}
+        <div style={{ display:"grid", gridTemplateColumns:"repeat(6,1fr)", gap:0 }} className="stack-mobile-2">
+          {vendedores.map((v,i)=>(
+            <div key={i} className="reveal hard-hover"
+                 style={{ transitionDelay:`${i*0.08}s`,
+                   borderRight: i<5?"1px solid var(--fg)":"none",
+                   borderBottom:"1px solid var(--fg)",
+                   padding:"40px 20px 32px",
+                   display:"flex", flexDirection:"column", alignItems:"center", textAlign:"center",
+                   cursor:"default" }}>
+              {/* Avatar com iniciais */}
+              <div style={{ width:72, height:72, border:`2px solid ${cores[i]}`, display:"flex", alignItems:"center", justifyContent:"center", marginBottom:20, position:"relative" }}>
+                <span className="font-serif" style={{ fontSize:24, fontWeight:900, color:cores[i] }}>{iniciais(v.nome)}</span>
+                {/* Linha decorativa */}
+                <div style={{ position:"absolute", bottom:-8, left:"50%", transform:"translateX(-50%)", width:24, height:2, background:cores[i] }}></div>
+              </div>
+
+              {/* Número editorial */}
+              <div className="font-mono" style={{ fontSize:10, textTransform:"uppercase", letterSpacing:".2em", color:"var(--n400)", marginBottom:8 }}>
+                {String(i+1).padStart(2,"0")}
+              </div>
+
+              <h3 className="font-serif" style={{ fontSize:18, fontWeight:700, lineHeight:1.2, marginBottom:8 }}>{v.nome}</h3>
+              <div style={{ width:20, height:2, background:"var(--muted)", marginBottom:10 }}></div>
+              <div className="font-mono" style={{ fontSize:10, textTransform:"uppercase", letterSpacing:".2em", color:"var(--n500)", marginBottom:20 }}>{v.cargo}</div>
+
+              {/* Botões de contato */}
+              <div style={{ display:"flex", flexDirection:"column", gap:8, width:"100%" }}>
+                <a href={`https://wa.me/${v.wpp}?text=Olá%20${encodeURIComponent(v.nome)}%2C%20vim%20pelo%20site%20da%20JD%20Construções!`}
+                   target="_blank" rel="noopener noreferrer"
+                   style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:6, padding:"9px 0", background:"#25D366", color:"#fff", fontSize:11, fontWeight:700, letterSpacing:".1em", textTransform:"uppercase", fontFamily:"'Inter',sans-serif", border:"2px solid #25D366", transition:"all .2s" }}
+                   onMouseEnter={e=>{e.currentTarget.style.background="transparent";e.currentTarget.style.color="#25D366";}}
+                   onMouseLeave={e=>{e.currentTarget.style.background="#25D366";e.currentTarget.style.color="#fff";}}>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.552 4.122 1.516 5.857L0 24l6.335-1.494A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.97 0-3.808-.538-5.378-1.47l-.385-.228-3.99.94.999-3.885-.252-.4A9.786 9.786 0 0 1 2.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+                  WhatsApp
+                </a>
+                <a href="https://www.instagram.com/jdconstrucoes/"
+                   target="_blank" rel="noopener noreferrer"
+                   style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:6, padding:"9px 0", background:"transparent", color:"var(--fg)", fontSize:11, fontWeight:700, letterSpacing:".1em", textTransform:"uppercase", fontFamily:"'Inter',sans-serif", border:"2px solid var(--fg)", transition:"all .2s" }}
+                   onMouseEnter={e=>{e.currentTarget.style.background="var(--fg)";e.currentTarget.style.color="var(--bg)";}}
+                   onMouseLeave={e=>{e.currentTarget.style.background="transparent";e.currentTarget.style.color="var(--fg)";}}>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+                  Instagram
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Mensagem editorial */}
+        <div className="reveal" style={{ padding:"36px 0", borderTop:"1px solid var(--fg)", display:"flex", alignItems:"center", justifyContent:"space-between", flexWrap:"wrap", gap:16 }}>
+          <div>
+            <div className="font-serif" style={{ fontSize:20, fontWeight:700 }}>Atendimento especializado para cada etapa.</div>
+            <div className="font-body" style={{ fontSize:14, color:"var(--n600)", marginTop:6 }}>Nossa equipe está pronta para orientar você na escolha dos melhores materiais para a sua obra.</div>
+          </div>
+          <a href="tel:+558235513708"
+             style={{ padding:"14px 28px", background:"var(--fg)", color:"var(--bg)", fontSize:12, fontWeight:700, letterSpacing:".15em", textTransform:"uppercase", border:"2px solid var(--fg)", transition:"all .2s", whiteSpace:"nowrap" }}
+             onMouseEnter={e=>{e.currentTarget.style.background="var(--accent)";e.currentTarget.style.borderColor="var(--accent)";}}
+             onMouseLeave={e=>{e.currentTarget.style.background="var(--fg)";e.currentTarget.style.borderColor="var(--fg)";}}>
+            Falar com a Equipe ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── CTA FINAL ── */
+function CtaFinal() {
+  return (
+    <section style={{ borderBottom:"2px solid var(--fg)", background:"var(--fg)", color:"var(--bg)", position:"relative", overflow:"hidden" }}>
+      <div style={{ position:"absolute", inset:0, backgroundImage:"radial-gradient(rgba(224,120,32,.08) 1px, transparent 1px)", backgroundSize:"24px 24px", pointerEvents:"none" }} />
+      <div style={{ maxWidth:1280, margin:"0 auto", padding:"80px 20px", position:"relative", zIndex:1, textAlign:"center" }}>
+        <div className="reveal">
+          <div className="font-mono" style={{ fontSize:11, textTransform:"uppercase", letterSpacing:".3em", color:"#737373", marginBottom:16 }}>§ Venha nos visitar</div>
+          <h2 className="font-serif" style={{ fontSize:"clamp(2.5rem,6vw,5rem)", fontWeight:900, lineHeight:.92, color:"var(--bg)", marginBottom:24 }}>
+            Sua obra começa<br/><em style={{ color:"var(--accent)" }}>aqui.</em>
+          </h2>
+          <p className="font-body" style={{ fontSize:16, lineHeight:1.8, color:"#A3A3A3", maxWidth:520, margin:"0 auto 40px" }}>
+            Visite nossa loja na Rodovia Mário Freire Leahy, 2263. Estamos prontos para atender você com toda a variedade e qualidade que sua construção merece.
+          </p>
+          <div style={{ display:"flex", gap:16, justifyContent:"center", flexWrap:"wrap" }}>
+            <a href="tel:+558235513708"
+               style={{ padding:"16px 36px", background:"var(--accent)", color:"#fff", fontSize:13, fontWeight:700, letterSpacing:".15em", textTransform:"uppercase", border:"2px solid var(--accent)", transition:"all .2s" }}
+               onMouseEnter={e=>{e.currentTarget.style.background="transparent";e.currentTarget.style.color="var(--accent)";}}
+               onMouseLeave={e=>{e.currentTarget.style.background="var(--accent)";e.currentTarget.style.color="#fff";}}>
+              📞 (82) 3551-3708
+            </a>
+            <a href="https://instagram.com/jdconstrucoes" target="_blank" rel="noopener noreferrer"
+               style={{ padding:"16px 36px", background:"transparent", color:"var(--bg)", fontSize:13, fontWeight:700, letterSpacing:".15em", textTransform:"uppercase", border:"2px solid rgba(249,249,247,.3)", transition:"all .2s" }}
+               onMouseEnter={e=>{e.currentTarget.style.borderColor="var(--bg)";}}
+               onMouseLeave={e=>{e.currentTarget.style.borderColor="rgba(249,249,247,.3)";}}>
+              @jdconstrucoes ↗
+            </a>
+          </div>
+          <div style={{ marginTop:48, paddingTop:40, borderTop:"1px solid rgba(249,249,247,.12)" }}>
+            <img src="logo_jd.png" alt="JD Construções" style={{ height:80, objectFit:"contain", opacity:.9 }} />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── FOOTER ── */
+function Footer() {
+  return (
+    <footer style={{ background:"var(--fg)", color:"var(--bg)", borderTop:"2px solid var(--fg)" }}>
+      <div style={{ maxWidth:1280, margin:"0 auto", padding:"0 20px" }}>
+        <div style={{ display:"grid", gridTemplateColumns:"2fr 1fr 1fr 1fr", gap:0, borderBottom:"1px solid rgba(249,249,247,.12)", padding:"56px 0 40px" }} className="stack-mobile">
+          {/* Brand */}
+          <div style={{ borderRight:"1px solid rgba(249,249,247,.12)", paddingRight:40 }} className="col-border-r-hide col-border-b-show" >
+            <div style={{ display:"flex", alignItems:"center", gap:14, marginBottom:20 }}>
+              <img src="logo_jd.png" alt="JD Construções" style={{ height:56, width:56, objectFit:"contain" }} />
+              <div>
+                <div className="font-serif" style={{ fontSize:22, fontWeight:700, color:"var(--bg)" }}>JD Construções</div>
+                <div className="font-mono" style={{ fontSize:10, letterSpacing:".15em", textTransform:"uppercase", color:"var(--n400)" }}>Penedo — Alagoas</div>
+              </div>
+            </div>
+            <p className="font-body" style={{ fontSize:14, lineHeight:1.8, color:"#A3A3A3", maxWidth:300 }}>
+              Materiais de construção para obras e reformas em Penedo e região. Qualidade, variedade e atendimento especializado desde o início.
+            </p>
+            <div style={{ marginTop:20 }}>
+              <a href="https://instagram.com/jdconstrucoes" target="_blank" rel="noopener noreferrer"
+                 style={{ fontSize:13, color:"var(--accent)", fontFamily:"'Inter',sans-serif", fontWeight:700, letterSpacing:".1em" }}>
+                @jdconstrucoes ↗
+              </a>
+            </div>
+          </div>
+
+          {/* Navegação */}
+          <div style={{ paddingLeft:28, borderRight:"1px solid rgba(249,249,247,.12)", paddingRight:28 }} className="col-border-r-hide col-border-b-show">
+            <div className="font-mono" style={{ fontSize:11, textTransform:"uppercase", letterSpacing:".2em", color:"var(--n400)", marginBottom:20 }}>Navegação</div>
+            {["Início","Produtos","Sobre","Horários","Contato"].map(l=>(
+              <a key={l} href={`#${l.toLowerCase().replace("í","i").replace("á","a").replace("ó","o").replace("ô","o")}`}
+                 style={{ display:"block", fontSize:14, color:"#D4D4D4", marginBottom:12, fontFamily:"'Inter',sans-serif", transition:"color .2s" }}
+                 onMouseEnter={e=>e.currentTarget.style.color="var(--accent)"}
+                 onMouseLeave={e=>e.currentTarget.style.color="#D4D4D4"}>{l}</a>
+            ))}
+          </div>
+
+          {/* Produtos */}
+          <div style={{ paddingLeft:28, borderRight:"1px solid rgba(249,249,247,.12)", paddingRight:28 }} className="col-border-r-hide col-border-b-show">
+            <div className="font-mono" style={{ fontSize:11, textTransform:"uppercase", letterSpacing:".2em", color:"var(--n400)", marginBottom:20 }}>Departamentos</div>
+            {["Cimento & Argamassa","Tijolos & Blocos","Tintas","Hidráulica","Ferragens","Ferramentas"].map(l=>(
+              <div key={l} style={{ fontSize:13, color:"#A3A3A3", marginBottom:10, fontFamily:"'Inter',sans-serif" }}>{l}</div>
+            ))}
+          </div>
+
+          {/* Contato */}
+          <div style={{ paddingLeft:28 }}>
+            <div className="font-mono" style={{ fontSize:11, textTransform:"uppercase", letterSpacing:".2em", color:"var(--n400)", marginBottom:20 }}>Contato</div>
+            <div style={{ display:"flex", flexDirection:"column", gap:16 }}>
+              <div>
+                <div className="font-mono" style={{ fontSize:9, color:"var(--n400)", textTransform:"uppercase", letterSpacing:".15em", marginBottom:4 }}>Telefone</div>
+                <a href="tel:+558235513708" style={{ fontSize:16, color:"var(--bg)", fontFamily:"'Playfair Display',serif", fontWeight:700 }}>(82) 3551-3708</a>
+              </div>
+              <div>
+                <div className="font-mono" style={{ fontSize:9, color:"var(--n400)", textTransform:"uppercase", letterSpacing:".15em", marginBottom:4 }}>Endereço</div>
+                <div style={{ fontSize:13, color:"#A3A3A3", lineHeight:1.6, fontFamily:"'Lora',serif" }}>Rodovia Mário Freire Leahy, 2263<br/>Bairro Vitória · Penedo, AL</div>
+              </div>
+              <div>
+                <div className="font-mono" style={{ fontSize:9, color:"var(--n400)", textTransform:"uppercase", letterSpacing:".15em", marginBottom:6 }}>Horário</div>
+                <div className="font-mono" style={{ fontSize:12, color:"#A3A3A3", lineHeight:1.8 }}>
+                  Seg–Sex 07h30–18h00<br/>
+                  Sábado 07h30–13h00<br/>
+                  <span style={{ color:"var(--n500)" }}>Domingo · Fechado</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom */}
+        <div style={{ padding:"20px 0", display:"flex", justifyContent:"space-between", alignItems:"center", flexWrap:"wrap", gap:8 }}>
+          <span className="font-mono" style={{ fontSize:11, textTransform:"uppercase", letterSpacing:".15em", color:"var(--n500)" }}>Edição Vol 1.0 · Impresso em Penedo, AL</span>
+          <span className="font-mono" style={{ fontSize:11, textTransform:"uppercase", letterSpacing:".12em", color:"var(--n500)" }}>© 2026 JD Construções · Todos os direitos reservados</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+/* ── APP ── */
+function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  useReveal();
+
+  return (
+    <>
+      <NavBar menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
+      <Marquee />
+      <main>
+        <Hero />
+        <Stats />
+        <div className="ornament">✦ ✦ ✦</div>
+        <Produtos />
+        <Equipe />
+        <Sobre />
+        <div className="ornament" style={{ borderTop:"2px solid var(--fg)", borderBottom:"2px solid var(--fg)" }}>✦ ✦ ✦</div>
+        <Horarios />
+        <Mapa />
+        <CtaFinal />
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
